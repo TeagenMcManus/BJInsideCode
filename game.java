@@ -7,6 +7,9 @@ import java.util.Random;
 //This, just like in the starting file, is how we grab githubs java input ability
 import java.util.Scanner;
 
+//This allows for us to create an array, a list, so that when the player picks a new card they can see all the past cards that they have drawn
+import java.util.ArrayList; 
+
 //Since the files name is "game" and not "Game", we need to make sure that we spell it right
 //Its good practice to always captialize the classes and files name, but i dont like good practice and prefer quickness in coding
 public class game {
@@ -75,7 +78,6 @@ public class game {
 
         //Acts the same as the getPlayerCard function, but its for the dealer instead
         getDealerCard();
-        getDealerCard();
 
         //This will start the players turn, which will allow for the user to hit or stnad
         playerTurn();
@@ -97,5 +99,167 @@ public class game {
     } //Ends the startGame()
 
     //This is where all the functionalitys for the players turn will end up, this is where the user can hit or stand and see their current total card values
-    
+    public void playerTurn() {
+
+        //This will loop through the code structure untill the user decides to stand or if they bust
+        //When you need to do something that is a yes or no, instead of using a 1 and 0 (or other variations) you can use true or false
+        //It doesnt have to be true or false but when you do use it, it allows you to not need a logic opperator (>, <, =, ...) which can save time when coding
+        while(true) {
+
+            //This will tell the user whats their total card value between all cards in their hand
+            System.out.println("Your Current Total Card Value: " + playerCardTotal);
+
+            //This is just barrier, it makes it eaiser for the user to read the different text
+            System.out.println("-------------------")
+
+            //This just ask the user if they want to hit or stand during the game
+            //Since we will be grabbing the input from this line we wont use println but instead just print so that the input box stays on the same line as the text
+            System.out.println("Do You Want to Hit(h) or Stand(S)?: ");
+
+            //Since we need the users input to be a string, we will need to add it to a string variable like this
+            String userChoice = userInput.nextLine();
+
+            //This will clear the screen so that the user can read any new text that pops up without clouding the screen
+            clearScreen();
+            
+            //Now that we have the users input we can put it into an if function so that they can be sent to the differnet sections depending on what they decided to do
+            //The reasoning behind the ".equalsIgnoreCase" is so that way if the user put in the input as a captial word the code doesnt freak out and throw an error
+            //Since the user can eaither put "hit" or just "h" we need an or operator, we can do that by adding a double line "||" after the first clause to do so
+            //Doing this makes the code check to see if either case, that being if the user said "hit" or "h" is true, instead of having 2 of the same if statment
+            if(userChoice.equalsIgnoreCase("hit") || userChoice.equalsIgnoreCase("h")) {
+
+                //This will send the user into the getPlayerCard() function so that a new card can be drawn
+                getPlayerCard();
+
+                //This if statment checks to see if the new card drawn makes the user bust, and if it does then it will take the user out of the while function and let them know that they lost that round
+                if (playerCardTotal > 21) {
+
+                    //This tells the user that they busted and what cards they had, without telling the user what cards they had they would be confused on how they lost
+                    System.out.println("Your Current Total Card Value: " + playerCardTotal);
+                    System.out.println("-------------------------------");
+                    System.out.println("You Busted!!!! :( :( :(");
+
+                    //This pauses the screen so that the user can read the text and then clears the screen
+                    pause();
+
+                    //This kills the function and doesnt allow the user to play anymore
+                    break;
+
+                } //Ends the if()
+
+            } //Ends the if()
+
+            //This checks to see if the user decides to stand, if they do then it just kills the function and allows for the dealer to go
+            //When you have multiple if statments that dont work together; IE: the user hits and so they cant stand at that moment, you can do an else if statment
+            //This makes it so that the code does check each if statment like it would if you only used "if"
+            //When you have mutiple if statments using else if allows for the code to be less laggy and take a shorter amount of time, since the code doesnt have to cycle and check and statment
+            else if(userChoice.equalsIgnoreCase("stand") || userChoice.equalsIgnoreCase("s")) {
+                break; 
+            } //Ends the else if()
+
+            //The else statment acts like the default as seen in the starting file, when a user puts in a incorrect input it tells the user such and resends them back to screen
+            //When ever you have a user give an input, you should always add an else or default at the end, depending on which one your using, to catch any bad inputs they might put in
+            else {
+                
+                //This tells the user that they put an incorrect input in
+                System.out.println("Incorrect Input, Please Try Again.");
+
+                //This will pause the screen so that the user can read the text
+                pause();
+
+            } //Ends the else{}
+        } //Ends the while{}
+
+        //This will tell the user their final cards value and face card
+        System.out.println("   Your Final Cards Stats");
+        System.out.println("----------------------------");
+        System.out.println("Type of Cards: " + cardFaces);
+        System.out.println("Total Value Of Your Cards: " + playerCardTotal);
+        System.out.println("----------------------------");
+
+    } //Ends the playerTurn()
+
+
+    //Once the user has finished with their turn then the code starts the dealers turn
+    public void dealerTurn() {
+
+        //This just adds a gap so the dealers turn values are seperated from the users
+        System.out.println("");
+
+        //This allows for the dealer to keep drawing cards until the card value gets at or above 17
+        while(dealerCardTotal < 17) {
+
+            //Calls the getDealerCard() function so the dealer gets cards
+            getDealerCard();
+
+            //This will tell the user their final cards value and face card
+            System.out.println("   Dealers Cards Stats");
+            System.out.println("----------------------------");
+            System.out.println("Type of Cards: " + cardFaces);
+            System.out.println("Total Value Of Dealers Cards: " + dealerCardTotal);
+
+            //This adds a delay to make the dealer feel more "human" and so that the user can see the dealers cards
+            //When using thread, which is a java thing, you must put it inside a try and catch method otherwise it wont complete, for the catch i just have it empty so the user doesnt have to worry about it
+            try {
+
+                //When dealing with the sleep method the time is kept in miliseconds, so inorder for me to have a 2 second delay i need 2000 miliseconds
+                Thread.sleep(2000);
+            } //Ends the try{}
+            
+            catch (InterruptedException e) {
+                System.out.println("")
+            } //Ends the catch{}
+
+        } //Ends the while()
+    } //Ends dealerTurn()
+
+
+    //This is the function stucture that allows for the user to draw a card when they want to hit
+    public void getPlayerCard() {
+
+        //This line uses the random utility that we got from importing at the top, when java grabs a random number it starts from 0 and goes until the number before the one you choose for it to stop at
+        //So for this instance the random utilty really only chooses from 0-12 since we have it set to 13, in order to fix this we just have to add a +1 to value at the end to fix it
+        int randomNumber = randomNumberGenerator.nextInt(13) + 1;
+
+        //This specific line allows for us to create a new array with the name of cardFaces, this allows us to track previous cards drawn aswell as any new ones that get drawn
+        ArrayList<String> cardFaces = new ArrayList<>();
+
+        //This is where we store the cards value, since it will be an integer we have to set the variable to integer only by putting "int" infront
+        //This variable will only be used inside of this structure, but will get added to the playersCardTotal variable at the end
+        int cardValue;
+
+        //These different if statments determine what type of card was drawn, without it the user will never know what they draw
+        //Since its mostly repeating things i wont go into depth on each one, but will describe specific parts of each as needed
+        if(random == 1) {
+            cardName = "Ace";
+
+            //Since this is a rudementry card game, we wont be checking to see if the user wants a 1 or 11 when they draw and instead will only keep the value at 11
+            cardValue = 11;
+        }
+
+        //Since we need to check if the card is either a 2 or 10 we have to check that both instance match, we can do this by using the "and" operator, &&
+        //We have to do this becuase if we just check if the cards value is equal or greater then 2 then we would never get a jack, queen, or king card
+        else if(random >= 2 && random <= 10) {
+
+            //This will set the value of the card to its name if its withing the 2-10 range, we have to set it as a string so that it can match the other ones
+            cardName = String.valueOf(randomNumber);
+
+            //This gives the cardValue varaible the random number that was drawn, so that it can be added to the total later
+            cardValue = randomNumber;
+        }
+
+        //When the user gets an 11-13 it tells the user that its either face card and sets the value to 10
+        //We wont be adding a if statment that checks to see which value matches with what face card, since this is a rudementry game
+        else {
+            cardName = "Face Card (J/Q/K)";
+            cardValue = 10;
+        }
+
+        // Add value to player's total
+        playerTotal += cardValue;
+
+        // Show what the player drew
+        System.out.println("You drew: " + cardName + " (" + cardValue + ")");
+    }
+
 } //End the class game{}

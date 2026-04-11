@@ -6,7 +6,7 @@
 import java.util.Scanner;
 
 
-//This creates the entire class structure that will be used for this file
+//This creates the entire class structure that will be used for this file, this is also how you will structure the other class structures, with their seperate names of course
 //All the code for this file will get put into this class
 //The class name HAS to be the same name as the files; IE: starting.java, Class name = starting
 public class starting {
@@ -24,7 +24,7 @@ public class starting {
 
     //The clear screen function doesnt need to be added for the code to work
     //All it does is add an x amount of space to make it look like the screen was cleared
-    //Function to clear the terminal when called/ did look this up 
+    //the "protected" in the function allows for the function to be used for both privated classes (can only be used in that specific class) and public classes (can be used outside the class if the function is called)
     protected void clearScreen() {
 
         //Simulates a "clear screen" by adding a lot of space between the content
@@ -171,7 +171,7 @@ public class starting {
 
                     //This pauses the menu so that the user can read the screen, it will then move into the break statment
                     pause();
-                    
+
                     //This is how the user can leave the game and menu all together
                     //All we do is a break word so that the code will exit out of this
                     //The place that really quits out of the menu is the "while" loop function that is sitting outside of the do function
