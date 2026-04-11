@@ -156,7 +156,31 @@ public class starting {
                     pause();
 
                     //This is where the user will get sent into the game, you have to do it by doing "new (name of the class you want to use" in order for the the class in that file to be called and used
-                    new game(); 
+                    Game game = new game(); 
+
+                    //When wanting to grab a value from anohter file you can grab it like this
+                    //What this line is doing is using the variable of results, we do game.getResult to go into the game file and access the getResult return value
+                    int results = game.getResult();
+
+                    //These if statments check to see what the return value is of getResult inside of game
+                    //Depending on what the value is, the if statment will add 1 to the respected variable
+                    if(results == 1) {
+
+                        //When you want to add just 1 to a varaible you can do a ++ instead, this helps out not only with time but with the way your code will look
+                        //For instance if i wanted to add 1 to wins and not use wins++ i would have to do: wins += 1, which can be done but there is an easier way to do it
+                        wins++;
+
+                    } //Ends the if{}
+
+                    else if(results == 2) {
+                        losses++;
+
+                    } //Ends the else if{}
+
+                    else {
+                        ties++;
+
+                    } //Ends the else{}
 
                     //This is where the user gets sent into the actual game with the menu
                     //Whenever you use a case structure you always need to add a "break" at the end, the reasoing is becuase if you dont then the code will run through each case, IE: case 1, case 9, and then the default

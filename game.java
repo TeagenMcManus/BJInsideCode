@@ -29,6 +29,16 @@ public class game {
     int playerCardTotal = 0;
     int dealerCardTotal = 0;
 
+    //This variable will be used to be added to the win loose and tie stats in the starting file
+    //Without it the starting file wont keep track of the WLT ratio, for this file we will make it so the resaults only have a 1,2, or 3
+    //I will add an if statment inside of the starting file to add to each type of score depending on the number
+    int winLossTieResult;
+
+    //This specific line allows for us to create a new array with the name of cardFaces and dealerCards, this allows us to track previous cards drawn aswell as any new ones that get drawn, this will get shown near the end of this code
+    ArrayList<String> cardFaces = new ArrayList<>();
+    ArrayList<String> dealerCards = new ArrayList<>();
+
+
 
     //This function acts the exact same as the one in the starting file, all it does is add space after text to create the illusion of the screen clearing
     protected void clearScreen() {
@@ -68,6 +78,12 @@ public class game {
     //This is the class function that "starts" the game, but to be more specificly it draws the cards
     public void startGame() {
 
+        //This will reset the values on all the arrays incase the user wants to keep playing after already completing a match
+        playerCards.clear();
+        dealerCards.clear();
+        playerCardTotal = 0;
+        dealerCardTotal = 0;
+
         //Shows the title, its not needed but adds a nice touch to the game
         System.out.println("   BLACKJACK!!!");
         System.out.println("------------------");
@@ -106,7 +122,8 @@ public class game {
         //It doesnt have to be true or false but when you do use it, it allows you to not need a logic opperator (>, <, =, ...) which can save time when coding
         while(true) {
 
-            //This will tell the user whats their total card value between all cards in their hand
+            //This will tell the user whats their total card value between all cards in their hand and the type of cards they have
+            System.out.println("Type of Cards: " + cardFaces);
             System.out.println("Your Current Total Card Value: " + playerCardTotal);
 
             //This is just barrier, it makes it eaiser for the user to read the different text
@@ -135,6 +152,7 @@ public class game {
                 if (playerCardTotal > 21) {
 
                     //This tells the user that they busted and what cards they had, without telling the user what cards they had they would be confused on how they lost
+                    System.out.println("Your cards: " + cardFaces);
                     System.out.println("Your Current Total Card Value: " + playerCardTotal);
                     System.out.println("-------------------------------");
                     System.out.println("You Busted!!!! :( :( :(");
@@ -183,11 +201,11 @@ public class game {
     //Once the user has finished with their turn then the code starts the dealers turn
     public void dealerTurn() {
 
-        //This just adds a gap so the dealers turn values are seperated from the users
-        System.out.println("");
-
         //This allows for the dealer to keep drawing cards until the card value gets at or above 17
         while(dealerCardTotal < 17) {
+
+            //This just adds a gap so the dealers turn values are seperated from the users
+            System.out.println("");
 
             //Calls the getDealerCard() function so the dealer gets cards
             getDealerCard();
@@ -197,6 +215,7 @@ public class game {
             System.out.println("----------------------------");
             System.out.println("Type of Cards: " + cardFaces);
             System.out.println("Total Value Of Dealers Cards: " + dealerCardTotal);
+            System.out.println("----------------------------");
 
             //This adds a delay to make the dealer feel more "human" and so that the user can see the dealers cards
             //When using thread, which is a java thing, you must put it inside a try and catch method otherwise it wont complete, for the catch i just have it empty so the user doesnt have to worry about it
@@ -221,8 +240,8 @@ public class game {
         //So for this instance the random utilty really only chooses from 0-12 since we have it set to 13, in order to fix this we just have to add a +1 to value at the end to fix it
         int randomNumber = randomNumberGenerator.nextInt(13) + 1;
 
-        //This specific line allows for us to create a new array with the name of cardFaces, this allows us to track previous cards drawn aswell as any new ones that get drawn
-        ArrayList<String> cardFaces = new ArrayList<>();
+        //This is where the cardName will be stored until it is added into teh cardFaces array
+        String cardName;
 
         //This is where we store the cards value, since it will be an integer we have to set the variable to integer only by putting "int" infront
         //This variable will only be used inside of this structure, but will get added to the playersCardTotal variable at the end
@@ -230,36 +249,151 @@ public class game {
 
         //These different if statments determine what type of card was drawn, without it the user will never know what they draw
         //Since its mostly repeating things i wont go into depth on each one, but will describe specific parts of each as needed
-        if(random == 1) {
+        if(randomNumber == 1) {
             cardName = "Ace";
 
             //Since this is a rudementry card game, we wont be checking to see if the user wants a 1 or 11 when they draw and instead will only keep the value at 11
             cardValue = 11;
-        }
+        } //Ends the if{}
 
         //Since we need to check if the card is either a 2 or 10 we have to check that both instance match, we can do this by using the "and" operator, &&
         //We have to do this becuase if we just check if the cards value is equal or greater then 2 then we would never get a jack, queen, or king card
-        else if(random >= 2 && random <= 10) {
+        else if(randomNumber >= 2 && randomNumber <= 10) {
 
             //This will set the value of the card to its name if its withing the 2-10 range, we have to set it as a string so that it can match the other ones
             cardName = String.valueOf(randomNumber);
 
             //This gives the cardValue varaible the random number that was drawn, so that it can be added to the total later
             cardValue = randomNumber;
-        }
+        } //Ends the else if{}
 
         //When the user gets an 11-13 it tells the user that its either face card and sets the value to 10
         //We wont be adding a if statment that checks to see which value matches with what face card, since this is a rudementry game
         else {
             cardName = "Face Card (J/Q/K)";
             cardValue = 10;
-        }
+        } //Ends the else{}
 
         // Add value to player's total
-        playerTotal += cardValue;
+        playerCardTotal += cardValue;
 
-        // Show what the player drew
-        System.out.println("You drew: " + cardName + " (" + cardValue + ")");
+        //This is where we add the cards name to the array we specified at the top of the class
+        //When adding something to an array you need to have an ".add" in order for the array to be added 
+        cardFaces.add(cardName);
+
+        //Tells the user what card they drew and the vaule
+        System.out.println("You Drew: " + cardName + " (Card Value: " + cardValue + ")");
+        System.out.println("-------------------");
+
+    } //Ends the getPlayerCard()
+
+
+    //This function allows the dealer to draw a card/ it is extremely similar to the getPlayerCard() function so i wont be going over it in depth and only will do a quick summary of each line
+    public void getDealerCard() {
+
+        //Generate a random number from 1–13
+        int randomNumber = randomNumberGenerator.nextInt(13) + 1;
+
+        //Variable to store 1 card 
+        String cardName;
+
+        //Stores the value of the card
+        int cardValue;
+
+        //Determine what card was drawn
+        if(randomNumber == 1) {
+            cardName = "Ace";
+            cardValue = 11;
+        } //Ends if{}
+
+        else if(randomNumber >= 2 && randomNumber <= 10) {
+            cardName = String.valueOf(randomNumber);
+            cardValue = randomNumber;
+        } //Ends else if{}
+
+        else {
+            cardName = "Face Card (J/Q/K)";
+            cardValue = 10;
+        } //Ends else{}
+
+        //Add value to dealer's total
+        dealerCardTotal += cardValue;
+
+        //Store the card in dealers list
+        dealerCards.add(cardName);
+
+        //Show what the dealer drew
+        System.out.println("Dealer drew: " + cardName + " (" + cardValue + ")");
+        System.out.println("-------------------");
+
+    } //Ends the getDealerCard()
+
+
+    //This function checks to see if the user won the game
+    public void checkWin() {
+
+        //Clears the screen so that the user can read the final results without any extra text
+        clearScreen()
+
+        //Tells the user that these are the final results
+        System.out.println("   Final Results");
+        System.out.println("-------------------");
+
+        //Adds a gap so the user can better read the card stats
+        System.out.println("");
+
+        //This will tell the user their final cards value and face card
+        System.out.println("   Your Final Cards Stats");
+        System.out.println("----------------------------");
+        System.out.println("Type of Cards: " + cardFaces);
+        System.out.println("Total Value Of Your Cards: " + playerCardTotal);
+        System.out.println("----------------------------");
+
+        //Adds a gap so the user can better read the card stats
+        System.out.println("");
+
+        //This will tell the user their final cards value and face card
+        System.out.println("   Dealers Final Cards Stats");
+        System.out.println("-------------------------------");
+        System.out.println("Type of Cards: " + cardFaces);            
+        System.out.println("Total Value Of Dealers Cards: " + dealerCardTotal);
+        System.out.println("----------------------------");
+
+        //Checks to see if the player busted
+        if(playerCardTotal > 21) {
+        System.out.println("You Busted!");
+
+        } //Ends the if{}
+
+        //Checks to see if the dealer went over 21 or if the player has a higher value then the dealer
+        else if(dealerCardTotal > 21 || playerCardTotal > dealerCardTotal) {
+            System.out.println("You Won!");
+            winLossTieResult = 1;
+
+        } //Ends the else if{}
+
+        //Checks to see if the dealer has a higher value then the user
+        else if(playerCardTotal < dealerCardTotal) {
+            System.out.println("You lose!");
+            winLossTieResult = 2;
+
+        } //Ends the else if{}
+
+        //It will declare that its a tie if no other if statments are true
+        else {
+            System.out.println("It's a tie!");
+            winLossTieResult = 3;
+        } //Ends the else{}
+
+        //Pauses the screen so the user can read
+        pause();
+
+    } //Ends the checkWin()
+
+    //This will be how the starting.java file gets the final winLossTie result, check in case 1: of the starting file to see more about this
+    public int getResult() {
+
+        //Will send the value of the value of the varaible back to the starting file
+        return winLossTieResult;
     }
-
 } //End the class game{}
