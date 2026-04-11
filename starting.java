@@ -156,7 +156,7 @@ public class starting {
                     pause();
 
                     //This is where the user will get sent into the game, you have to do it by doing "new (name of the class you want to use" in order for the the class in that file to be called and used
-                    Game game = new game(); 
+                    game game = new game(); 
 
                     //When wanting to grab a value from anohter file you can grab it like this
                     //What this line is doing is using the variable of results, we do game.getResult to go into the game file and access the getResult return value

@@ -79,7 +79,7 @@ public class game {
     public void startGame() {
 
         //This will reset the values on all the arrays incase the user wants to keep playing after already completing a match
-        playerCards.clear();
+        cardFaces.clear();
         dealerCards.clear();
         playerCardTotal = 0;
         dealerCardTotal = 0;
@@ -92,6 +92,8 @@ public class game {
         getPlayerCard();
         getPlayerCard(); 
 
+        //Adds a gap to make it easier for the user to read
+        System.out.println("-------------------");
         //Acts the same as the getPlayerCard function, but its for the dealer instead
         getDealerCard();
 
@@ -117,21 +119,29 @@ public class game {
     //This is where all the functionalitys for the players turn will end up, this is where the user can hit or stand and see their current total card values
     public void playerTurn() {
 
+        //Adds a gap to make it easier to read
+        System.out.println("");
+
         //This will loop through the code structure untill the user decides to stand or if they bust
         //When you need to do something that is a yes or no, instead of using a 1 and 0 (or other variations) you can use true or false
         //It doesnt have to be true or false but when you do use it, it allows you to not need a logic opperator (>, <, =, ...) which can save time when coding
         while(true) {
 
+            //This is just barrier, it makes it eaiser for the user to read the different text
+            System.out.println("-------------------");
+
             //This will tell the user whats their total card value between all cards in their hand and the type of cards they have
+            System.out.println("   Your Cards");
+            System.out.println("----------------");
             System.out.println("Type of Cards: " + cardFaces);
             System.out.println("Your Current Total Card Value: " + playerCardTotal);
 
             //This is just barrier, it makes it eaiser for the user to read the different text
-            System.out.println("-------------------")
+            System.out.println("-------------------");
 
             //This just ask the user if they want to hit or stand during the game
             //Since we will be grabbing the input from this line we wont use println but instead just print so that the input box stays on the same line as the text
-            System.out.println("Do You Want to Hit(h) or Stand(S)?: ");
+            System.out.print("Do You Want to Hit(h) or Stand(S)?: ");
 
             //Since we need the users input to be a string, we will need to add it to a string variable like this
             String userChoice = userInput.nextLine();
@@ -222,11 +232,11 @@ public class game {
             try {
 
                 //When dealing with the sleep method the time is kept in miliseconds, so inorder for me to have a 2 second delay i need 2000 miliseconds
-                Thread.sleep(2000);
+                Thread.sleep(5000);
             } //Ends the try{}
             
             catch (InterruptedException e) {
-                System.out.println("")
+                System.out.println("");
             } //Ends the catch{}
 
         } //Ends the while()
@@ -283,7 +293,6 @@ public class game {
 
         //Tells the user what card they drew and the vaule
         System.out.println("You Drew: " + cardName + " (Card Value: " + cardValue + ")");
-        System.out.println("-------------------");
 
     } //Ends the getPlayerCard()
 
@@ -333,7 +342,7 @@ public class game {
     public void checkWin() {
 
         //Clears the screen so that the user can read the final results without any extra text
-        clearScreen()
+        clearScreen();
 
         //Tells the user that these are the final results
         System.out.println("   Final Results");
